@@ -1,0 +1,381 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #ffffff;
+  color: #000000;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 32px;
+  background: #000000;
+  border-bottom: 2px solid #000000;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.timer-box {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  background: #222;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #444;
+}
+
+.header-right select {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-new {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-new:hover {
+  background: #dddddd;
+}
+
+/* ===== MAIN LAYOUT ===== */
+.main-layout {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ===== SUDOKU GRID ===== */
+.grid-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.sudoku-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  border: 3px solid #000000;
+  width: min(480px, 95vw);
+  height: min(480px, 95vw);
+  background: #000000;
+  gap: 1px;
+}
+
+.sudoku-grid input {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  border: none;
+  color: #ffffff;
+  text-align: center;
+  font-size: clamp(0.85rem, 2.5vw, 1.2rem);
+  font-weight: 600;
+  outline: none;
+  cursor: text;
+  transition: background 0.1s;
+}
+
+.sudoku-grid input::-webkit-outer-spin-button,
+.sudoku-grid input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
+
+.sudoku-grid input:focus {
+  background: #333333;
+  color: #ffffff;
+}
+
+/* Bold borders for 3x3 boxes — right border after col 3 and 6 */
+.sudoku-grid input:nth-child(3n) {
+  border-right: 3px solid #ffffff;
+}
+
+/* Bottom border after row 3 and row 6 */
+.sudoku-grid input:nth-child(n+19):nth-child(-n+27),
+.sudoku-grid input:nth-child(n+46):nth-child(-n+54) {
+  border-bottom: 3px solid #ffffff;
+}
+
+/* Pre-filled (given) cells — black bg, white number */
+.sudoku-grid input.given {
+  background: #000000;
+  color: #ffffff;
+  pointer-events: none;
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Empty user-fillable cells — white bg, black number */
+.sudoku-grid input:not(.given):not(.error):not(.solved) {
+  background: #ffffff;
+  color: #000000;
+}
+
+.sudoku-grid input:not(.given):not(.error):not(.solved):focus {
+  background: #e8e8e8;
+  color: #000000;
+}
+
+/* Error cells */
+.sudoku-grid input.error {
+  background: #ffffff;
+  color: #cc0000;
+  font-weight: 700;
+}
+
+/* Solved cells */
+.sudoku-grid input.solved {
+  background: #000000;
+  color: #aaaaaa;
+}
+
+/* ===== MESSAGE ===== */
+.message {
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  border: 2px solid #000;
+  width: min(480px, 95vw);
+}
+
+.message.success {
+  background: #000000;
+  color: #ffffff;
+  border-color: #000000;
+}
+
+.message.info {
+  background: #f0f0f0;
+  color: #000000;
+  border-color: #000000;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== BOTTOM PANELS ===== */
+.bottom-panels {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+}
+
+.panel {
+  border: 2px solid #000000;
+  border-radius: 8px;
+  padding: 16px;
+  background: #ffffff;
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== CONTROLS PANEL ===== */
+.controls-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-action {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: left;
+}
+
+.btn-action:hover {
+  background: #333333;
+}
+
+/* ===== LEADERBOARD PANEL ===== */
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid #cccccc;
+}
+
+.leaderboard-table th {
+  background: #000000;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.leaderboard-table tr:hover td {
+  background: #f5f5f5;
+}
+
+.leaderboard-table td:first-child {
+  font-weight: 700;
+}
+
+.btn-clear {
+  background: #ffffff;
+  color: #000000;
+  border: 2px solid #000000;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-clear:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* ===== FORUM PANEL ===== */
+.forum-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.forum-form input,
+.forum-form textarea {
+  background: #f5f5f5;
+  border: 1px solid #aaaaaa;
+  color: #000000;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.forum-form input:focus,
+.forum-form textarea:focus {
+  border-color: #000000;
+}
+
+.btn-post {
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-post:hover {
+  background: #333333;
+}
+
+.forum-posts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.forum-post {
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #fafafa;
+}
+
+.forum-post .post-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+}
+
+.forum-post .post-name {
+  color: #000000;
+  font-weight: 700;
+}
+
+.forum-post .post-time {
+  color: #888888;
+}
+
+.forum-post .post-body {
+  color: #222222;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}

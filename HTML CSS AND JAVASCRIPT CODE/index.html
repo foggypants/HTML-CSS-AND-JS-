@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sudoku Master</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">🧩 Sudoku Master</div>
+    <div class="header-right">
+      <div class="timer-box">⏱ <span id="timer">00:00</span></div>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button class="btn-new" onclick="newGame()">New Game</button>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main-layout">
+
+    <!-- SUDOKU GRID -->
+    <div class="grid-wrapper">
+      <div id="sudoku-grid" class="sudoku-grid"></div>
+      <div id="message" class="message hidden"></div>
+    </div>
+
+    <!-- BOTTOM PANELS -->
+    <div class="bottom-panels">
+
+      <!-- CONTROLS -->
+      <div class="panel controls-panel">
+        <h3 class="panel-title">Controls</h3>
+        <div class="controls-row">
+          <button class="btn-action" onclick="solvePuzzle()">⚡ Auto Solve</button>
+          <button class="btn-action" onclick="resetGame()">🔄 Reset</button>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="panel leaderboard-panel">
+        <h3 class="panel-title">🏆 Leaderboard</h3>
+        <table class="leaderboard-table">
+          <thead>
+            <tr><th>Rank</th><th>Player</th><th>Difficulty</th><th>Time</th></tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <button class="btn-clear" onclick="clearLeaderboard()">Clear Scores</button>
+      </div>
+
+      <!-- FORUM -->
+      <div class="panel forum-panel">
+        <h3 class="panel-title">💬 Forum</h3>
+        <div class="forum-form">
+          <input type="text" id="forum-name" placeholder="Your name" maxlength="30"/>
+          <textarea id="forum-comment" placeholder="Share a strategy or tip..." rows="2" maxlength="300"></textarea>
+          <button class="btn-post" onclick="postComment()">Post</button>
+        </div>
+        <div id="forum-posts" class="forum-posts"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
